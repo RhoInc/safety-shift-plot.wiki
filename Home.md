@@ -5,7 +5,7 @@ ae-shift-plot is a JavaScript library, built using Webcharts ([1](https://github
 #Typical Usage
 A typical chart created with ae-shift-plot looks like this when it is first loaded: 
 
-![Example](https://github.com/RhoInc/safety-outlier-explorer/wiki/Pics/Outlier_Pic.JPG)
+![Example](https://github.com/RhoInc/safety-shift-plot/wiki/Pics/shift_plot.JPG)
 
 The code to initialize the chart looks like this: 
 
