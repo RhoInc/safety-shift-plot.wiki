@@ -22,28 +22,27 @@ Two additional custom settings, not used for data mapping, are included in this 
 # Webcharts Settings 
 The following Webcharts settings are provided by default, but can be overwritten by the user when initializing the chart. Additional documentation for each setting is available in the [Webcharts wiki](https://github.com/RhoInc/Webcharts/wiki/Chart-Configuration) 
 
-| Parameter           | Default                | Details                                           |
-|---------------------|------------------------|---------------------------------------------------|
-| x.label             | null                   |                                                   |
-| x.type              | 'linear'               |                                                   |
-| x.bin               | 25                     |                                                   |
-| x.behavior          | flex                   |                                                   |
-| x.format            | '.1f'                  |                                                   |
-| x.label             | _See details_          | Synced to current value of `settings.start_value` |
-| x.column            | _See details_          | Synced to current value of `settings.value_col`   |
-| y.label             | '# of Measures'        |                                                   |
-| y.type              | 'linear'               |                                                   |
-| y.column            | null                   |                                                   |
-| y.domain            | [0,null]               | Require y-axis to start at 0.                     |
-| legend.mark         | "square"               |                                                   |
-| legend.label        | "cohort"               |                                                   |
-| marks[0].type       | "bar"                  |                                                   |
-| marks[0].per        | _See details_          | Synced to current value of `settings.value_col`   |
-| marks[0].attributes | {'fill-opacity': .75 } |                                                   |
-| marks[0].summarizeX | "count"                |                                                   |
-| marks[0].summarizeY | "mean"                 |                                                   |
-| max_width           | 800                    |                                                   |
-| aspect              | 1.66                   |                                                   |
+| Parameter           | Default                                    |
+|---------------------|--------------------------------------------|
+| x.column            | 'shiftx'                                   |
+| x.type              | 'linear'                                   |
+| x.label             | 'Baseline Value'                           |
+| x.format            | '0.2f'                                     |
+| y.column            | 'shifty'                                   |
+| y.type              | 'linear'                                   |
+| y.label             | 'End of Study Value'                       |
+| y.behavior          | 'flex'                                     |
+| y.format            | '0.2f'                                     |
+| marks[0].type       | 'circle'                                   |
+| marks[0].per        | ['key']                                    |
+| marks[0].radius     | 4                                          |
+| marks[0].attributes | {'stroke-width': .5, 'fill-opacity': 0.8}  |
+| marks[0].tooltip    | 'Baseline: [shiftx], Comparison: [shifty]' |
+| gridlines           | 'xy'                                       |
+| resizable           | false                                      |
+| width               | 600                                        |
+| margin              | {right: 25, top 25}                        |
+| aspect              | 1                                          |
 
 #Controls
 Default controls are based on columns established in the [custom data mappings](Configuration#custom-data-mappings). 
