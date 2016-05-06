@@ -2,25 +2,22 @@
 Several custom settings that are not available in the base Webcharts library have been added to the safety histogram chart to facilitate data mapping. Default values are provided to map data from the AdAM data standard to the w
 Webcharts configuration object. The defaults can be overwritten to use other data standards by the user, when initializing a chart.
 
-| Settings Variable | Variable            | Description                                   | Default | Required? |
-|-------------------|---------------------|-----------------------------------------------|---------|-----------|
-| id_col            | Participant ID      | Unique participant identifier                 | USUBJID | Y         |
-| time_col          | Measure Timing      | Timing of collection                          | VISITN  | Y         |
-| measure_col       | Measure             | Name of measure                               | TEST    | Y         |
-| value_col         | Value               | Value of measure                              | STRESN  | Y         |
-| unit_col          | Unit                | Unit of measure                               | STRESU  | Y         |
-| sex_col           | Sex                 | Participant sex                               | SEX     | Y         |
-| race_col          | Race                | Participant race                              | RACE    | Y         |
-| normal_col_low    | Normal Range - Low  | Lower limit of expected measure normal values | STRNLO  |           |
-| normal_col_high   | Normal Range - High | Upper limit of expected measure normal values | STRNHI  |           |
+| Settings Variable | Variable       | Description                   | Default                | Required? |
+|-------------------|----------------|-------------------------------|------------------------|-----------|
+| id_col            | Participant ID | Unique participant identifier | USUBJID                | Y         |
+| time_col          | Measure Timing | Timing of collection          | VISITN                 | Y         |
+| measure_col       | Measure        | Name of measure               | TEST                   | Y         |
+| value_col         | Value          | Value of measure              | STRESN                 | Y         |
 
 #Custom appearance Settings
 Two additional custom settings, not used for data mapping, are included in this library.
 
-| Parameter           | Default                | Details                                           |
-|---------------------|------------------------|---------------------------------------------------|
-| start_value            | null                   | Specifies a value of `settings.measure_col` to be displayed when the chart is loaded                                                   |
-| missingValues         | ["NA",""]               | An array of values (found in `settings.value_col`) to be ignored when rendering the histogram                                        |
+| Parameter   | Default                      | Details                                                                              |
+|-------------|------------------------------|--------------------------------------------------------------------------------------|
+| start_value | null                         | Specifies a value of `settings.measure_col` to be displayed when the chart is loaded |
+| Measure     | _See details_                | Synced to the current value of 'settings.start_value'                                |
+| x_params    | {visits: null, stat: "mean"} |                                                                                      |
+| y_params    | {visits:null, stat: "mean"}  |                                                                                      |
 
 # Webcharts Settings 
 The following Webcharts settings are provided by default, but can be overwritten by the user when initializing the chart. Additional documentation for each setting is available in the [Webcharts wiki](https://github.com/RhoInc/Webcharts/wiki/Chart-Configuration) 
