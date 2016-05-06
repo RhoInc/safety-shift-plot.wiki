@@ -48,9 +48,8 @@ The following Webcharts settings are provided by default, but can be overwritten
 Default controls are based on columns established in the [custom data mappings](Configuration#custom-data-mappings). 
 
 
-| Control Type | Column/Setting       | Control Object                                                                                                             |
-|--------------|----------------------|----------------------------------------------------------------------------------------------------------------------------|
-| Filter       | `settings.measure_col`| {label: "Lab test", type: "subsetter"}                                                              |
-| Filter       | `settings.sex_col`           | {label: "Sex", type: "subsetter"}                                                             |
-| Filter       | `settings.race_col` | {label: "Race", type: "subsetter"}                                                     |
-| Filter       | `settings.time_col` | {label: "Visit", type: "subsetter",  multiple: true}                                                 |
+| Control Type | Column/Setting      | Control Object                                                                                                        |
+|--------------|---------------------|-----------------------------------------------------------------------------------------------------------------------|
+| Setting      | Measure             | {type: "dropdown", values: [], label: "Measure", option: "measure", require: true}                                    |
+| Setting      | Baseline visit(s)   | {type:"dropdown", values: [], label: "Baseline visit(s)", option:"x_params_visits", require: true, multiple:true}     |
+| Setting      | Comparison visit(s) | {type: "dropdown", values: [], label: "Comparison visit(s)", option: "y_params_visits", require: true, multiple:true} |
