@@ -30,4 +30,6 @@ Click [here](http://bl.ocks.org/jwildfire/546c93fa596fcf8a1fb3bfa4ad6671ac) to o
 #Examples
 
 - [Shift Plot chart using Sample Data](http://bl.ocks.org/jwildfire/546c93fa596fcf8a1fb3bfa4ad6671ac)
+- [Shift Plot chart using ChartFoundry/React build](http://bl.ocks.org/jwildfire/cf0bf3cfae475d6089ab44d602a65379
+)
 
