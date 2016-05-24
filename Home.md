@@ -25,10 +25,9 @@ The code to initialize the chart looks like this:
     });
 ```
 
-Click [here]() _coming soon_ to open an interactive version of the chart shown here. 
+Click [here](http://bl.ocks.org/jwildfire/546c93fa596fcf8a1fb3bfa4ad6671ac) to open an interactive version of the chart shown here. 
 
 #Examples
 
-- [Shift Plot chart using Sample Data]() _coming soon_
-
+- [Shift Plot chart using Sample Data](http://bl.ocks.org/jwildfire/546c93fa596fcf8a1fb3bfa4ad6671ac)
 
