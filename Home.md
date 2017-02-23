@@ -43,8 +43,8 @@ d3.csv('../data/ADBDS.csv', function(data) {
 });
 ```
 
-Click [here](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/safety-shiftPlot/) to open an interactive example.
+Click [here](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/safety-shift-plot/) to open an interactive example.
 
 #Examples
 
-- [Safety Histogram with defaults](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/safety-shiftPlot/)
+- [Safety Histogram with defaults](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/safety-shift-plot/)
