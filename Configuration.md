@@ -1,55 +1,104 @@
-#Custom Data Mappings
-Several custom settings that are not available in the base Webcharts library have been added to the safety histogram chart to facilitate data mapping. Default values are provided to map data from the AdAM data standard to the w
-Webcharts configuration object. The defaults can be overwritten to use other data standards by the user, when initializing a chart.
+#Overview
 
-| Settings Variable | Variable       | Description                   | Default                | Required? |
-|-------------------|----------------|-------------------------------|------------------------|-----------|
-| id_col            | Participant ID | Unique participant identifier | USUBJID                | Y         |
-| time_col          | Measure Timing | Timing of collection          | VISITN                 | Y         |
-| measure_col       | Measure        | Name of measure               | TEST                   | Y         |
-| value_col         | Value          | Value of measure              | STRESN                 | Y         |
+The most straightforward way to customize a Safety Shift Plot is by using a configuration object whose properties describe the chart's behavior and appearance. Since the Safety Shift Plot is a Webcharts `chart` object, many default Webcharts settings are set in the [defaultSettings.js file](https://github.com/RhoInc/safety-shiftplot/blob/master/src/default-settings.js) as [described below](#Webcharts-Settings). Refer to the [Webcharts documentation](https://github.com/RhoInc/Webcharts/wiki/Chart-Configuration) for more details on these settings. 
 
-#Custom appearance Settings
-Two additional custom settings, not used for data mapping, are included in this library.
+In addition to the standard Webcharts settings several custom settings not available in the base Webcharts library have been added to the Safety Shift Plot to facilitate data mapping and other custom functionality. These custom settings are described in detail below. All defaults can be overwritten by users.
 
-| Parameter   | Default                      | Details                                                                              |
-|-------------|------------------------------|--------------------------------------------------------------------------------------|
-| start_value | null                         | Specifies a value of `settings.measure_col` to be displayed when the chart is loaded |
-| Measure     | _See details_                | Synced to the current value of 'settings.start_value'                                |
-| x_params    | {visits: null, stat: "mean"} |                                                                                      |
-| y_params    | {visits:null, stat: "mean"}  |                                                                                      |
+# config
+`object`
 
-# Webcharts Settings 
-The following Webcharts settings are provided by default, but can be overwritten by the user when initializing the chart. Additional documentation for each setting is available in the [Webcharts wiki](https://github.com/RhoInc/Webcharts/wiki/Chart-Configuration) 
+an object whose properties describe the chart in its entirety, including axes, labels, marks to be drawn, etc
 
-| Parameter           | Default                                    |
-|---------------------|--------------------------------------------|
-| x.column            | 'shiftx'                                   |
-| x.type              | 'linear'                                   |
-| x.label             | 'Baseline Value'                           |
-| x.format            | '0.2f'                                     |
-| y.column            | 'shifty'                                   |
-| y.type              | 'linear'                                   |
-| y.label             | 'End of Study Value'                       |
-| y.behavior          | 'flex'                                     |
-| y.format            | '0.2f'                                     |
-| marks[0].type       | 'circle'                                   |
-| marks[0].per        | ['key']                                    |
-| marks[0].radius     | 4                                          |
-| marks[0].attributes | {'stroke-width': .5, 'fill-opacity': 0.8}  |
-| marks[0].tooltip    | 'Baseline: [shiftx], Comparison: [shifty]' |
-| gridlines           | 'xy'                                       |
-| resizable           | false                                      |
-| width               | 600                                        |
-| margin              | {right: 25, top 25}                        |
-| aspect              | 1                                          |
+## config.id_col
+`string`
 
-#Controls
-Default controls are based on columns established in the [custom data mappings](Configuration#custom-data-mappings). 
+field in the `data` object containing the unique ID for the participant
 
+**default:** `"USUBJID"`
 
-| Control Type | Column/Setting      | Control Object                                                                                                        |
-|--------------|---------------------|-----------------------------------------------------------------------------------------------------------------------|
-| Setting      | Measure             | {type: "dropdown", values: [], label: "Measure", option: "measure", require: true}                                    |
-| Setting      | Baseline visit(s)   | {type:"dropdown", values: [], label: "Baseline visit(s)", option:"x_params_visits", require: true, multiple:true}     |
-| Setting      | Comparison visit(s) | {type: "dropdown", values: [], label: "Comparison visit(s)", option: "y_params_visits", require: true, multiple:true} |
+## config.time_col
+`character`
+
+field in the `data` object containing visit information
+
+**default:** `"VISITN"`
+
+## config.value_col
+`character`
+
+field in the `data` object containing numeric results; non-numeric values found in the data are removed with a notification thrown to the log
+
+**default:** `"STRESN"`
+
+## config.measure_col
+`string`
+
+field in the `data` object containing the name of the outcome (example values: 'Temperature', 'Red blood cell count', 'Sodium')
+
+**default:** `"TEST"`
+
+## config.start_value
+`string`
+
+value of `config.measure_col` to be rendered in the histogram and shown in the measures control when the page loads
+
+**default:** `null` (first value in data)
+
+## config.measure
+`object`
+
+coming soon
+
+**default:** ``
+
+## config.x_param
+`array`
+
+coming soon
+
+**default:** `null`
+
+## config.y_param
+`array`
+
+coming soon
+
+**default:** `null`
+
+# Webcharts Settings
+Many Webcharts appearance settings are set by default in the [defaultSettings.js file](https://github.com/RhoInc/safety-histogram/blob/master/src/defaultSettings.js). Defaults are as follows, and can be overwritten by the user: 
+
+```javascript
+//Standard webcharts settings
+     x:{
+        column:"shiftx",
+        type:"linear",
+        label:"Baseline Value",
+        format:"0.2f"
+    },
+    y:{
+        column:"shifty",
+        type:"linear",
+        label:"End of Study Value",
+        behavior:"flex",
+        format:"0.2f"
+    },
+    marks:[
+        {
+            type:"circle",
+            per:["key"],
+            radius:4,
+            attributes:{
+                'stroke-width': .5, 
+                'fill-opacity':0.8
+            },
+            tooltip:"Baseline: [shiftx], Comparison: [shifty]"
+        }
+    ],
+    gridlines: 'xy',
+    resizable:false,
+    width: 600,
+    margin:{right:25, top: 25},
+    aspect: 1
+
+```
