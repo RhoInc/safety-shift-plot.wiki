@@ -40,33 +40,12 @@ field in the `data` object containing the name of the outcome (example values: '
 ## config.start_value
 `string`
 
-value of `config.measure_col` to be rendered in the histogram and shown in the measures control when the page loads
+value of `config.measure_col` to be rendered in the shift plot and shown in the measures control when the page loads
 
 **default:** `null` (first value in data)
 
-## config.measure
-`object`
-
-coming soon
-
-**default:** ``
-
-## config.x_param
-`array`
-
-coming soon
-
-**default:** `null`
-
-## config.y_param
-`array`
-
-coming soon
-
-**default:** `null`
-
 # Webcharts Settings
-Many Webcharts appearance settings are set by default in the [defaultSettings.js file](https://github.com/RhoInc/safety-histogram/blob/master/src/defaultSettings.js). Defaults are as follows, and can be overwritten by the user: 
+Many Webcharts appearance settings are set by default in the [defaultSettings.js file](https://github.com/RhoInc/safety-shiftplot/blob/master/src/defaultSettings.js). Defaults are as follows, and can be overwritten by the user: 
 
 ```javascript
 //Standard webcharts settings
