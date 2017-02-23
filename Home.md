@@ -1,5 +1,9 @@
 #Overview
-ae-shift-plot is a JavaScript library, built using Webcharts ([1](https://github.com/RhoInc/Webcharts), [2](https://github.com/RhoInc/webcharts-wrapper-boilerplate)), that allows users to compare lab and vital sign values between two time points. The chart uses the AdAM data standards by default, but can be customized to use any data set that is one record per measurement. Full details about chart configuration are [here](Configuration).
+ae-shift-plot is a JavaScript library, built using Webcharts ([1](https://github.com/RhoInc/Webcharts), [2](https://github.com/RhoInc/webcharts-wrapper-boilerplate)), that allows users to compare lab and vital sign values between two time points. A typical chart created with ae-shift-plot looks like this when it is first loaded: 
+
+![Example](https://github.com/RhoInc/safety-shift-plot/wiki/Pics/shift_plot.JPG)
+
+The chart uses the AdAM data standards by default, but can be customized to use any data set that is one record per measurement. Full details about chart configuration are [here](Configuration).
 
 Users can:
 * See the shift plot to compare lab and vital sign values between two time points
@@ -12,33 +16,35 @@ Users can:
 
 
 #Typical Usage
-A typical chart created with ae-shift-plot looks like this when it is first loaded: 
 
-![Example](https://github.com/RhoInc/safety-shift-plot/wiki/Pics/shift_plot.JPG)
-
-The code to initialize the chart looks like this: 
+In the simplest case, using a dataset matching all default requirements, the chart can be created with a single line of code.
 
 ```javascript
-
-     var div = 'body';
-    var settings = {       
-        time_col: "VISITDY",
-        measure_col: "test",
-        value_col: "stresn",
-        unit_col: "stresu"
-    };
-
-    var dataFile = 'labs_vitals.csv';
-    d3.csv(dataFile, function (data){
-        safetyShiftPlot(div, settings).init(data);
-    });
+safetyShiftPlot('#chartLocation', {}).init(data);
 ```
 
-Click [here](http://bl.ocks.org/jwildfire/546c93fa596fcf8a1fb3bfa4ad6671ac) to open an interactive version of the chart shown here. 
+The code to load a comma-delimited data set and initialize the customized chart, with filters and simple data mappings, looks like this: 
+
+```javascript
+const settings = {
+   time_col: 'VISIT'
+   start_value: 'Potassium'
+   x_params: {visits: ['Screening'], stat: 'min'}
+   y_params: {visits: ['End of Study'], stat: 'max'}
+   filters:[
+      {value_col: 'SITEID', label: 'Site ID'},
+      {value_col: 'SEX', label: 'Sex'},
+      {value_col: 'RACE', label: 'Race'}
+   ]
+};
+
+d3.csv('../data/ADBDS.csv', function(data) {
+   safetyShiftPlot('#chartLocation', settings).init(data);
+});
+```
+
+Click [here](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/safety-shiftPlot/) to open an interactive example.
 
 #Examples
 
-- [Shift Plot chart using Sample Data](http://bl.ocks.org/jwildfire/546c93fa596fcf8a1fb3bfa4ad6671ac)
-- [Shift Plot chart using ChartFoundry/React build](http://bl.ocks.org/jwildfire/cf0bf3cfae475d6089ab44d602a65379
-)
-
+- [Safety Histogram with defaults](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/safety-shiftPlot/)
