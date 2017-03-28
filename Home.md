@@ -15,7 +15,7 @@ Users can:
 * Filter the shift plot for selected criteria, and see an updated chart (optional)
 
 
-#Typical Usage
+# Typical Usage
 
 In the simplest case, using a dataset matching all default requirements, the chart can be created with a single line of code.
 
@@ -45,6 +45,6 @@ d3.csv('../data/ADBDS.csv', function(data) {
 
 Click [here](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/safety-shift-plot/) to open an interactive example.
 
-#Examples
+# Examples
 
 - [Safety Histogram with defaults](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/safety-shift-plot/)
