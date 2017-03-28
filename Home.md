@@ -1,4 +1,4 @@
-#Overview
+# Overview
 ae-shift-plot is a JavaScript library, built using Webcharts ([1](https://github.com/RhoInc/Webcharts), [2](https://github.com/RhoInc/webcharts-wrapper-boilerplate)), that allows users to compare lab and vital sign values between two time points. A typical chart created with ae-shift-plot looks like this when it is first loaded: 
 
 ![Example](https://github.com/RhoInc/safety-shift-plot/wiki/Pics/shift_plot.JPG)
