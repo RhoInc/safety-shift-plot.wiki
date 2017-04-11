@@ -74,7 +74,7 @@ filter label
 
 
 
-## x_params
+## config.x_params
 `object`
 
 baseline settings, including which visit values to define baseline and which aggregate function to apply to those visits
@@ -97,7 +97,7 @@ aggregate function with which to summarize baseline values
 
 
 
-## y_params
+## config.y_params
 `object`
 
 comparison settings, including which visit values to define the comparison and which aggregate function to apply to those visits
