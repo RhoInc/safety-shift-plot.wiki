@@ -42,7 +42,80 @@ field in the `data` object containing the name of the outcome (example values: '
 
 value of `config.measure_col` to be rendered in the shift plot and shown in the measures control when the page loads
 
+
+
+## config.filters
+`array`
+
+array of objects defining categorical data filters to be included with the histogram
+
+**default:** `null`
+
+
+
+### filters[].value_col
+`character`
+
+field in the `data` object to be used for the filter; all values treated as categorical
+
+
+
+### filters[].label
+`character`
+
+filter label
+
+
+
+
+
 **default:** `null` (first value in data)
+
+
+
+
+## x_params
+`object`
+
+baseline settings, including which visit values to define baseline and which aggregate function to apply to those visits
+
+**default:** `{visits: null, stat: 'mean'}
+
+
+### x_params.visits
+`array`
+
+array of visit values with which to define the baseline outcome
+
+**default:** `null` (first sorted value of `time_col`)
+
+### x_params.stat
+`string`
+
+aggregate function with which to summarize baseline values
+
+
+
+
+## y_params
+`object`
+
+comparison settings, including which visit values to define the comparison and which aggregate function to apply to those visits
+
+**default:** `{visits: null, stat: 'mean'}
+
+
+### y_params.visits
+`array`
+
+array of visit values with which to define the comparison outcome
+
+**default:** `null` (all values of `time_col` except the first sorted value)
+
+### y_params.stat
+`string`
+
+aggregate function with which to summarize comparison values
 
 # Webcharts Settings
 Many Webcharts appearance settings are set by default in the [defaultSettings.js file](https://github.com/RhoInc/safety-shift-plot/blob/master/src/defaultSettings.js). Defaults are as follows, and can be overwritten by the user: 
