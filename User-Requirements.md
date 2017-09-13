@@ -23,3 +23,12 @@ Clicking and dragging the mouse over data points will perform 3 actions:
 * Display the raw data records, including the subject identifier, baseline value, comparison value, change, and percent change
 * Create a gray box around the selected data points
 * Lighten all of the data points not contained in the table
+
+# Regression Tests
+ - [x] Confirm that measure filter is working as expected
+ - [x] Confirm that baseline visit filter are working as expected
+ - [x] Confirm that comparison visit filter are working as expected
+ - [x] Confirm that detailed record can be viewed by clicking and dragging the mouse across a section of values
+ - [x] Confirm that the # of enrolled/randomized participants is visible at the top of the page
+ - [x] Confirm that hovering over a data point displays subject ID, baseline value, comparison value, change value, and percent of change
+ - [x] Confirm that hovering over a box and whisker marker displays the N, min, 5th percentile value, Q1, Median, Q3, 95th percentile value, max, mean, and standard deviation
