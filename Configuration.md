@@ -1,156 +1,161 @@
-# Overview
-
-The most straightforward way to customize a Safety Shift Plot is by using a configuration object whose properties describe the chart's behavior and appearance. Since the Safety Shift Plot is a Webcharts `chart` object, many default Webcharts settings are set in the [defaultSettings.js file](https://github.com/RhoInc/safety-shift-plot/blob/master/src/default-settings.js) as [described below](#webcharts-settings). Refer to the [Webcharts documentation](https://github.com/RhoInc/Webcharts/wiki/Chart-Configuration) for more details on these settings. 
+The most straightforward way to customize a Safety Shift Plot is by using a configuration object whose properties describe the chart's behavior and appearance. Since the Safety Shift Plot is a Webcharts `chart` object, many default Webcharts settings are set in the [defaultSettings.js file](https://github.com/RhoInc/safety-shift-plot/blob/master/src/default-settings.js) as [described below](#webcharts-settings). Refer to the [Webcharts documentation](https://github.com/RhoInc/Webcharts/wiki/Chart-Configuration) for more details on these settings.
 
 In addition to the standard Webcharts settings several custom settings not available in the base Webcharts library have been added to the Safety Shift Plot to facilitate data mapping and other custom functionality. These custom settings are described in detail below. All defaults can be overwritten by users.
 
-# config
-`object`
+# Renderer-specific settings
+The sections below describe each safety-shift-plot setting as of version 2.1.0.
 
-an object whose properties describe the chart in its entirety, including axes, labels, marks to be drawn, etc
-
-## config.id_col
+## settings.id_col
 `string`
 
-field in the `data` object containing the unique ID for the participant
+unique identifier variable name
 
 **default:** `"USUBJID"`
 
-## config.time_col
-`character`
 
-field in the `data` object containing visit information
 
-**default:** `"VISITN"`
-
-## config.value_col
-`character`
-
-field in the `data` object containing numeric results; non-numeric values found in the data are removed with a notification thrown to the log
-
-**default:** `"STRESN"`
-
-## config.measure_col
+## settings.time_col
 `string`
 
-field in the `data` object containing the name of the outcome (example values: 'Temperature', 'Red blood cell count', 'Sodium')
+visit variable name
+
+**default:** `"VISIT"`
+
+
+
+## settings.measure_col
+`string`
+
+measure variable name
 
 **default:** `"TEST"`
 
-## config.start_value
+
+
+## settings.unit_col
 `string`
 
-value of `config.measure_col` to be rendered in the shift plot and shown in the measures control when the page loads
+measure unit variable name
+
+**default:** `"STRESU"`
 
 
 
-## config.filters
-`array`
+## settings.value_col
+`string`
 
-array of objects defining categorical data filters to be included with the histogram
+result variable name
 
-**default:** `null`
-
-
-
-### filters[].value_col
-`character`
-
-field in the `data` object to be used for the filter; all values treated as categorical
+**default:** `"STRESN"`
 
 
 
-### filters[].label
-`character`
+## settings.start_value
+`string`
 
-filter label
+value of measure to display initially
 
-
-
-
-
-**default:** `null` (first value in data)
+**default:** none
 
 
 
-
-## config.x_params
+## settings.x_params
 `object`
 
-baseline settings, including which visit values to define baseline and which aggregate function to apply to those visits
+an object that defines the baseline value
 
-**default:** `{visits: null, stat: 'mean'}
-
-
-### x_params.visits
+### settings.x_params.visits
 `array`
 
-array of visit values with which to define the baseline outcome
+Baseline Visits
 
-**default:** `null` (first sorted value of `time_col`)
+**default:** none
 
-### x_params.stat
+### settings.x_params.stat
 `string`
 
-aggregate function with which to summarize baseline values
+Baseline Statistic
+
+**default:** `"mean"`
 
 
 
-
-## config.y_params
+## settings.y_params
 `object`
 
-comparison settings, including which visit values to define the comparison and which aggregate function to apply to those visits
+an object that defines the comparison (or post-baseline) value
 
-**default:** `{visits: null, stat: 'mean'}
-
-
-### y_params.visits
+### settings.y_params.visits
 `array`
 
-array of visit values with which to define the comparison outcome
+Comparison Visits
 
-**default:** `null` (all values of `time_col` except the first sorted value)
+**default:** none
 
-### y_params.stat
+### settings.y_params.stat
 `string`
 
-aggregate function with which to summarize comparison values
+Comparison Statistic
 
-# Webcharts Settings
-Many Webcharts appearance settings are set by default in the [defaultSettings.js file](https://github.com/RhoInc/safety-shift-plot/blob/master/src/defaultSettings.js). Defaults are as follows, and can be overwritten by the user: 
+**default:** `"mean"`
 
-```javascript
-//Standard webcharts settings
-     x:{
-        column:"shiftx",
-        type:"linear",
-        label:"Baseline Value",
-        format:"0.2f"
+
+
+## settings.filters
+`array`
+
+an array of filter variables and associated metadata
+
+**default:** none
+
+### settings.filters[].value_col
+`string`
+
+Variable Name
+
+**default:** none
+
+### settings.filters[].label
+`string`
+
+Variable Label
+
+**default:** none
+
+# Webcharts settings
+The object below contains each Webcharts setting as of version 2.1.0.
+
+```
+{
+    x: {
+        column: 'shiftx',
+        type: 'linear',
+        label: 'Baseline Value',
+        format: '0.2f'
     },
-    y:{
-        column:"shifty",
-        type:"linear",
-        label:"End of Study Value",
-        behavior:"flex",
-        format:"0.2f"
+    y: {
+        column: 'shifty',
+        type: 'linear',
+        label: 'Comparison Value',
+        behavior: 'flex',
+        format: '0.2f'
     },
-    marks:[
+    marks: [
         {
-            type:"circle",
-            per:["key"],
-            radius:4,
-            attributes:{
-                'stroke-width': .5, 
-                'fill-opacity':0.8
+            type: 'circle',
+            per: ['key'],
+            radius: 4,
+            attributes: {
+                'stroke-width': 0.5,
+                'fill-opacity': 0.8
             },
-            tooltip:"Baseline: [shiftx], Comparison: [shifty]"
+            tooltip:
+                'Subject ID: [key]\nBaseline: [shiftx]\nComparison: [shifty]\nChange: [chg]\nPercent Change: [pchg]'
         }
     ],
     gridlines: 'xy',
-    resizable:false,
-    width: 600,
-    margin:{right:25, top: 25},
+    resizable: false,
+    margin: { right: 25, top: 25 },
     aspect: 1
-
+}
 ```
